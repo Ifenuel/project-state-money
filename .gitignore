@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Raw downloads are reproduced from raw/manifest.csv with scripts/01_download.py
+raw/*
+!raw/manifest.csv
+
+# Web dashboard build output
+web/node_modules/
+web/dist/
+web/dist-ssr/
+*.local
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

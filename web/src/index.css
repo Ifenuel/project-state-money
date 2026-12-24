@@ -1,0 +1,112 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+:root {
+  --ink: #000000;
+  --paper: #ffffff;
+  --canvas: #f5f5f4;
+  --line: #e5e7eb;
+  --faac: #0f5132;
+  --igr: #d97706;
+  --debt: #b91c1c;
+  --serif: "Libre Baskerville", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  min-height: 100%;
+  background: var(--canvas);
+  color: #000000;
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+span,
+label,
+button,
+a,
+th,
+td,
+li,
+input,
+select,
+option,
+legend,
+figcaption,
+small,
+strong,
+em {
+  color: #000000;
+}
+
+a {
+  color: #000000;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+  color: #000000;
+}
+
+.recharts-text,
+.recharts-legend-item-text,
+.recharts-cartesian-axis-tick-value,
+.recharts-label,
+.recharts-tooltip-label,
+.recharts-default-tooltip {
+  fill: #000000 !important;
+  color: #000000 !important;
+}
+
+.recharts-cartesian-grid line {
+  stroke: #e5e7eb;
+}
+
+.recharts-tooltip-wrapper {
+  outline: none;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+  width: 100%;
+}
+
+a {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.min-w-0-safe,
+section,
+main,
+header,
+footer {
+  min-width: 0;
+}

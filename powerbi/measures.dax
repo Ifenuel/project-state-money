@@ -1,0 +1,142 @@
+// ============================================================================
+// Project: State Money — DAX Measures Table (_Measures)
+// Currency: Nigerian Naira (₦) only. Amounts are as published and are not spending.
+// Model relationships:
+//   dim_state[state]          1 -> * fact_faac_monthly[state]
+//   dim_state[state]          1 -> * fact_igr_yearly[state]
+//   dim_state[state]          1 -> * fact_debt_quarterly[state]
+//   dim_state[state]          1 -> 1 dim_population[state]
+//   dim_date[month_start_date] 1 -> * fact_faac_monthly[month]
+//   dim_date[month_start_date] 1 -> * fact_faac_federation_monthly[month]
+// ============================================================================
+
+// --- 1. Core FAAC Measures (States & FCT) ---
+
+FAAC Total =
+SUM( fact_faac_monthly[net_allocation_naira] )
+
+FAAC Gross Total =
+SUM( fact_faac_monthly[gross_allocation_naira] )
+
+FAAC Derivation Total =
+SUM( fact_faac_monthly[derivation_naira] )
+
+FAAC VAT Total =
+SUM( fact_faac_monthly[vat_naira] )
+
+FAAC Statutory Total =
+SUM( fact_faac_monthly[statutory_naira] )
+
+Population Total =
+SUM( dim_population[population] )
+
+FAAC Per Person =
+DIVIDE( [FAAC Total], [Population Total] )
+
+Derivation Share of FAAC =
+DIVIDE( [FAAC Derivation Total], [FAAC Total] )
+
+// --- 2. FAAC Time Intelligence (Month-on-Month & Year-on-Year) ---
+
+FAAC Prior Month =
+VAR CurrentMonth = MAX( dim_date[month_start_date] )
+VAR PrevMonth = EDATE( CurrentMonth, -1 )
+RETURN
+CALCULATE(
+    [FAAC Total],
+    REMOVEFILTERS( dim_date ),
+    dim_date[month_start_date] = PrevMonth
+)
+
+FAAC MoM Change =
+VAR Prior = [FAAC Prior Month]
+RETURN
+IF( NOT ISBLANK( Prior ) && Prior <> 0, [FAAC Total] - Prior )
+
+FAAC MoM % =
+VAR Prior = [FAAC Prior Month]
+RETURN
+IF( NOT ISBLANK( Prior ) && Prior <> 0, DIVIDE( [FAAC Total] - Prior, Prior ) )
+
+FAAC Prior Year Same Month =
+VAR CurrentMonth = MAX( dim_date[month_start_date] )
+VAR PrevYearMonth = EDATE( CurrentMonth, -12 )
+RETURN
+CALCULATE(
+    [FAAC Total],
+    REMOVEFILTERS( dim_date ),
+    dim_date[month_start_date] = PrevYearMonth
+)
+
+FAAC YoY Change =
+VAR PriorYr = [FAAC Prior Year Same Month]
+RETURN
+IF( NOT ISBLANK( PriorYr ) && PriorYr <> 0, [FAAC Total] - PriorYr )
+
+FAAC YoY % =
+VAR PriorYr = [FAAC Prior Year Same Month]
+RETURN
+IF( NOT ISBLANK( PriorYr ) && PriorYr <> 0, DIVIDE( [FAAC Total] - PriorYr, PriorYr ) )
+
+// --- 3. Internally Generated Revenue (IGR) & Dependence Ratio ---
+
+IGR Total =
+SUM( fact_igr_yearly[igr_naira] )
+
+IGR Per Person =
+DIVIDE( [IGR Total], [Population Total] )
+
+// Filter both FAAC and IGR to the selected year (e.g. 2025) when computing Dependence Ratio
+Dependence Ratio =
+VAR FaacVal = [FAAC Total]
+VAR IgrVal = [IGR Total]
+RETURN
+DIVIDE( FaacVal, FaacVal + IgrVal )
+
+Dependence Rank =
+IF(
+    NOT ISBLANK( [Dependence Ratio] ),
+    RANKX(
+        ALLSELECTED( dim_state[state] ),
+        [Dependence Ratio],
+        ,
+        DESC,
+        DENSE
+    )
+)
+
+// --- 4. Domestic Debt Stock Measures (Point-in-Time Stock: Latest Quarter in Context) ---
+
+Latest Debt Quarter Date =
+MAX( fact_debt_quarterly[quarter_end_date] )
+
+Debt Total =
+VAR LatestQ = [Latest Debt Quarter Date]
+RETURN
+CALCULATE(
+    SUM( fact_debt_quarterly[domestic_debt_naira] ),
+    fact_debt_quarterly[quarter_end_date] = LatestQ
+)
+
+Debt Per Person =
+DIVIDE( [Debt Total], [Population Total] )
+
+Debt as Years of IGR =
+DIVIDE( [Debt Total], [IGR Total] )
+
+// --- 5. Federation Overview Measures (Page 1) ---
+
+Federation Gross Revenue =
+SUM( fact_faac_federation_monthly[federation_gross_total_naira] )
+
+FGN Gross Allocation =
+SUM( fact_faac_federation_monthly[fgn_gross_naira] )
+
+States Gross Allocation =
+SUM( fact_faac_federation_monthly[states_gross_naira] )
+
+LGCs Gross Allocation =
+SUM( fact_faac_federation_monthly[lgcs_gross_naira] )
+
+Derivation 13% Fund =
+SUM( fact_faac_federation_monthly[derivation_13pct_fund_naira] )

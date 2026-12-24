@@ -1,0 +1,77 @@
+{
+  "faac_months_loaded": 23,
+  "faac_range": [
+    "2024-08",
+    "2026-07"
+  ],
+  "faac_missing_months": [
+    "2024-10"
+  ],
+  "igr_years": [
+    2019,
+    2025
+  ],
+  "igr_totals": {
+    "2019": 1635800419371.67,
+    "2020": 1559767254562.19,
+    "2021": 1895786762263.8,
+    "2022": 1925612626650.76,
+    "2023": 2426919598107.84,
+    "2024": 3653579954252.9,
+    "2025": 5149040235770.32
+  },
+  "debt_quarters_loaded": 31,
+  "debt_range": [
+    "2016-12-31",
+    "2026-06-30"
+  ],
+  "debt_exact_matches": 31,
+  "population_year": 2023,
+  "population_total": 221250127,
+  "faac_excel_total_variances": [
+    {
+      "allocation_month": "2024-08",
+      "source_file": "FAAC_Disbursement_August_2024.xlsx",
+      "sum_36_states_net_naira": 506794887073.12,
+      "excel_total_naira": 507383819467.08,
+      "difference_naira": 588932393.96
+    },
+    {
+      "allocation_month": "2025-03",
+      "source_file": "Disbursement March, 2025.xlsx",
+      "sum_36_states_net_naira": 615038476282.01,
+      "excel_total_naira": 615260850157.33,
+      "difference_naira": 222373875.32
+    },
+    {
+      "allocation_month": "2026-02",
+      "source_file": "Disbursement February, 2026.xlsx",
+      "sum_36_states_net_naira": 768521450696.42,
+      "excel_total_naira": 784286001831.11,
+      "difference_naira": 15764551134.69
+    },
+    {
+      "allocation_month": "2026-03",
+      "source_file": "Disbursement March, 2026.xlsx",
+      "sum_36_states_net_naira": 661402638379.52,
+      "excel_total_naira": 670767923391.43,
+      "difference_naira": 9365285011.91
+    },
+    {
+      "allocation_month": "2026-04",
+      "source_file": "Disbursement April, 2026.xlsx",
+      "sum_36_states_net_naira": 708177214372.84,
+      "excel_total_naira": 708403894401.04,
+      "difference_naira": 226680028.2
+    }
+  ],
+  "faac_zero_allocation_rows": 0,
+  "errors": [],
+  "notes": [
+    "2024-08 (FAAC_Disbursement_August_2024.xlsx): State Details Total (507,383,819,467.08) - 36-state sum (506,794,887,073.12) = 588,932,393.96 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)",
+    "2025-03 (Disbursement March, 2025.xlsx): State Details Total (615,260,850,157.33) - 36-state sum (615,038,476,282.01) = 222,373,875.32 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)",
+    "2026-02 (Disbursement February, 2026.xlsx): State Details Total (784,286,001,831.11) - 36-state sum (768,521,450,696.42) = 15,764,551,134.69 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)",
+    "2026-03 (Disbursement March, 2026.xlsx): State Details Total (670,767,923,391.43) - 36-state sum (661,402,638,379.52) = 9,365,285,011.91 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)",
+    "2026-04 (Disbursement April, 2026.xlsx): State Details Total (708,403,894,401.04) - 36-state sum (708,177,214,372.84) = 226,680,028.20 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)"
+  ]
+}
