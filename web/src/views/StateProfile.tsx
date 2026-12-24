@@ -407,7 +407,7 @@ function buildCallout(state: StateSummary, zoneDependence?: number): string {
   const larger =
     state.faac_2025_net_naira >= state.igr_2025_naira
       ? 'FAAC was the larger of the two'
-      : 'own revenue was the larger of the two'
+      : 'Own revenue was the larger of the two'
   const zoneBit =
     zoneDependence == null
       ? ''
