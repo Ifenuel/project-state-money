@@ -83,13 +83,29 @@ IF( NOT ISBLANK( PriorYr ) && PriorYr <> 0, DIVIDE( [FAAC Total] - PriorYr, Prio
 IGR Total =
 SUM( fact_igr_yearly[igr_naira] )
 
-IGR Per Person =
-DIVIDE( [IGR Total], [Population Total] )
+// IGR is annual and has no date relationship to dim_date. Read the selected year from dim_date
+// and apply it to IGR so annual measures match the selected FAAC year.
+IGR Total for Selected Year =
+VAR SelectedYear = SELECTEDVALUE( dim_date[year] )
+RETURN
+IF(
+    ISBLANK( SelectedYear ),
+    [IGR Total],
+    CALCULATE(
+        [IGR Total],
+        REMOVEFILTERS( dim_date ),
+        TREATAS( { SelectedYear }, fact_igr_yearly[year] )
+    )
+)
 
-// Filter both FAAC and IGR to the selected year (e.g. 2025) when computing Dependence Ratio
+IGR Per Person =
+DIVIDE( [IGR Total for Selected Year], [Population Total] )
+
+// Filter both FAAC and IGR to the selected year (e.g. 2025) when computing Dependence Ratio.
+// Select one year with dim_date[year] on the page filter or a single-select slicer.
 Dependence Ratio =
 VAR FaacVal = [FAAC Total]
-VAR IgrVal = [IGR Total]
+VAR IgrVal = [IGR Total for Selected Year]
 RETURN
 DIVIDE( FaacVal, FaacVal + IgrVal )
 
@@ -122,7 +138,7 @@ Debt Per Person =
 DIVIDE( [Debt Total], [Population Total] )
 
 Debt as Years of IGR =
-DIVIDE( [Debt Total], [IGR Total] )
+DIVIDE( [Debt Total], [IGR Total for Selected Year] )
 
 // --- 5. Federation Overview Measures (Page 1) ---
 
