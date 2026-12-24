@@ -95,7 +95,7 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => goTab(item.id)}
-                      className={`min-h-11 border-b-2 px-2.5 py-2 text-[0.92rem] whitespace-nowrap ${
+                      className={`min-h-11 border-b-2 px-2 py-2 text-[0.92rem] whitespace-nowrap ${
                         active ? 'border-black font-semibold' : 'border-transparent'
                       }`}
                       aria-current={active ? 'page' : undefined}
