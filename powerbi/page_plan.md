@@ -25,7 +25,7 @@ All figures are in **Nigerian Naira (₦)** only. Plain English everywhere. Neve
 - **Primary Slicer:** Single-select dropdown on `dim_state[state]` (plus optional `dim_date[year]` slicer defaulting to 2025 for annual comparisons).
 - **KPI Cards (row of 6):**
   1. `FAAC Total` (annual or selected period)
-  2. `IGR Total`
+  2. `IGR Total for Selected Year`
   3. `Dependence Ratio` (%) & `Dependence Rank` (out of 37)
   4. `FAAC Per Person` (₦)
   5. `IGR Per Person` (₦)
@@ -40,9 +40,9 @@ All figures are in **Nigerian Naira (₦)** only. Plain English everywhere. Neve
 ## Page 3: Who Pays Their Way
 **Question answered:** Which states depend most on Abuja's money, and which raise most of their own?
 
-- **Page Filter:** `Year = 2025` (latest complete overlapping year with 12 FAAC months + full-year 2025 IGR).
+- **Page Filter:** `dim_date[year] = 2025` (latest complete overlapping year with 12 FAAC months + full-year 2025 IGR). Do not filter `fact_igr_yearly[year]` by itself.
 - **Visual 1 (Horizontal Ranked Bar Chart):** All 37 states/FCT ranked by `Dependence Ratio` descending (Bayelsa 90.66% and Yobe 90.65% at the top; Enugu 28.92% and Lagos 22.53% at the bottom), colour-coded by `dim_state[zone]`.
-- **Visual 2 (Filled Map / Shape Map by Zone or State):** `dim_state[state_code]` / `dim_state[zone]` shaded by `Dependence Ratio`, with tooltips for `FAAC Total`, `IGR Total`, and `Dependence Rank`.
+- **Visual 2 (Filled Map / Shape Map by Zone or State):** `dim_state[state_code]` / `dim_state[zone]` shaded by `Dependence Ratio`, with tooltips for `FAAC Total`, `IGR Total for Selected Year`, and `Dependence Rank`.
 - **Visual 3 (Scatter Chart):**
   - X-axis: `FAAC Per Person` (₦)
   - Y-axis: `IGR Per Person` (₦)
@@ -56,7 +56,7 @@ All figures are in **Nigerian Naira (₦)** only. Plain English everywhere. Neve
 ## Page 4: Debt and People
 **Question answered:** How much does each state receive and owe per person, and how many years of own revenue would it take to clear its domestic debt?
 
-- **Page Filter:** Debt as at `2026-06-30` (latest DMO quarter), Annual FAAC & IGR = `2025`.
+- **Page Filter:** Debt as at `2026-06-30` (latest DMO quarter), `dim_date[year] = 2025` for Annual FAAC and IGR.
 - **KPI Cards:** Total Sub-National Domestic Debt (June 30, 2026: ₦4.59 trillion), National Average `Debt Per Person`, National `Debt as Years of IGR`.
 - **Visual 1 (Scatter Chart):**
   - X-axis: `FAAC Per Person` (₦, 2025)
