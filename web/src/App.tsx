@@ -86,8 +86,8 @@ export default function App() {
               By Emmanuel Awoyo · Official NBS & DMO data
             </p>
           </div>
-          <nav aria-label="Dashboard views" className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
-            <ul className="flex min-w-max gap-1 border-b border-[#E5E7EB]">
+          <nav aria-label="Dashboard views" className="-mx-4 px-4 sm:mx-0 sm:px-0">
+            <ul className="flex flex-wrap gap-x-1 border-b border-[#E5E7EB]">
               {TABS.map((item) => {
                 const active = item.id === tab
                 return (
@@ -95,8 +95,8 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => goTab(item.id)}
-                      className={`px-3 py-2 text-[0.92rem] whitespace-nowrap ${
-                        active ? 'border-b-2 border-black font-semibold' : ''
+                      className={`min-h-11 border-b-2 px-2.5 py-2 text-[0.92rem] whitespace-nowrap ${
+                        active ? 'border-black font-semibold' : 'border-transparent'
                       }`}
                       aria-current={active ? 'page' : undefined}
                     >
