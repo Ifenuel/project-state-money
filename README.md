@@ -31,7 +31,7 @@ The project answers three core questions across all 36 states, the FCT, and Nige
 | Layer | Tools & Technologies | Role |
 |---|---|---|
 | **Data Engineering** | Python 3, `pandas`, `openpyxl`, `pdfplumber`, `requests` | Automated extraction from Excel workbooks and PDF tables, state-name standardisation, star-schema generation, and cross-total reconciliation |
-| **BI & Semantic Modelling** | Power BI, DAX, Custom JSON Theme | 5-page interactive executive report built on a star schema (`dim_state`, `dim_date`, `dim_population`, and 3 fact tables) |
+| **BI & Semantic Modelling** | Power BI, DAX, Custom JSON Theme | 5-page report design and DAX measures over a star schema (`dim_state`, `dim_date`, `dim_population`, and 3 fact tables). Build steps are in `powerbi/POWERBI_GUIDE.md` |
 | **Web Dashboard** | React, TypeScript, Vite, Tailwind CSS, Recharts | Responsive 5-tab public web app optimised for desktop and mobile |
 | **Hosting & CI** | GitHub, Vercel | Automated production builds and deployments from `main` |
 
@@ -131,6 +131,8 @@ The cleaned dataset follows a standard **star schema** designed for direct impor
 ├── web/            # React + TypeScript + Vite + Tailwind + Recharts interactive dashboard
 └── raw/            # Provenance manifest (SHA-256 checksums for reproducible downloads)
 ```
+
+The Power BI folder holds the DAX measures, page plan and theme. It does not include a `.pbix` file. Build the desktop report from the CSVs with `powerbi/POWERBI_GUIDE.md`.
 
 ## Data Integrity Rules
 
