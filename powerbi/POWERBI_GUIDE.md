@@ -8,7 +8,7 @@ All monetary values in this model are in **Nigerian Naira (₦)** exactly as pub
 
 ## 1. Data Model (Star Schema)
 
-You can import either the individual CSVs in `data/` or the ready-to-upload Excel workbook `data/state_money_model_v2.xlsx` (10 Excel Tables).
+Import the individual CSV files in `data/` as tables. The repository keeps the clean CSVs as the source of truth for Power BI.
 
 | Table | Role | Grain | Rows |
 |---|---|---|---|
@@ -29,6 +29,10 @@ You can import either the individual CSVs in `data/` or the ready-to-upload Exce
 - `dim_date[month_start_date]` (1) → (*) `fact_faac_monthly[month]`
 - `dim_date[month_start_date]` (1) → (*) `fact_faac_federation_monthly[month]`
 
+Annual year filters must use `dim_date[year]` on the page filter or a single-select slicer. Do not filter `fact_igr_yearly[year]` by itself. The measure `IGR Total for Selected Year` reads the selected year from `dim_date[year]` and applies it to IGR. This keeps FAAC and IGR on the same year in `Dependence Ratio`, `IGR Per Person` and `Debt as Years of IGR`.
+
+For the annual IGR trend visual, use the raw `IGR Total` measure with `fact_igr_yearly[year]` on the axis so every year stays visible.
+
 ---
 
 ## 2. Plain-English Measure Definitions (from `powerbi/measures.dax`)
@@ -47,13 +51,14 @@ Create a blank table named `_Measures` and paste the measures from `powerbi/meas
 - **FAAC MoM %**: Percentage change in net FAAC allocation compared with the immediately preceding calendar month.
 - **FAAC YoY Change**: Naira change in net FAAC allocation compared with the same calendar month one year earlier.
 - **FAAC YoY %**: Percentage change in net FAAC allocation compared with the same calendar month one year earlier.
-- **IGR Total**: Total Internally Generated Revenue collected by states and the FCT within the selected year(s), in Naira.
-- **IGR Per Person**: Annual Internally Generated Revenue divided by the 2023 population, in Naira per resident.
-- **Dependence Ratio**: Share of a state's combined FAAC and IGR inflows that comes from federal FAAC allocations (`FAAC / (FAAC + IGR)`).
+- **IGR Total**: Total Internally Generated Revenue collected by states and the FCT within the selected year(s), in Naira. Use it for the annual IGR trend chart.
+- **IGR Total for Selected Year**: IGR filtered to the year selected in `dim_date[year]`. Use it in annual KPI cards when the page is filtered to one year.
+- **IGR Per Person**: IGR for the selected year divided by the 2023 population, in Naira per resident.
+- **Dependence Ratio**: Share of a state's combined FAAC and IGR inflows that comes from federal FAAC allocations (`FAAC / (FAAC + IGR)`), with both figures taken for the year selected in `dim_date[year]`.
 - **Dependence Rank**: Rank of each state from most dependent (1) to least dependent (37) by Dependence Ratio.
 - **Debt Total**: Domestic debt stock owed by states and the FCT as at the latest quarter end in the active filter context, in Naira.
 - **Debt Per Person**: Latest domestic debt stock divided by the 2023 population, in Naira per resident.
-- **Debt as Years of IGR**: Number of years of a state's annual IGR it would take to match its domestic debt stock (`Debt / Annual IGR`).
+- **Debt as Years of IGR**: Number of years of a state's annual IGR for the selected year it would take to match its domestic debt stock (`Debt / IGR for selected year`).
 - **Federation Gross Revenue**: Total gross revenue distributed by FAAC across all tiers and statutory deductions in the selected month(s), in Naira.
 - **FGN Gross Allocation**: Gross share of Federation Account distributions allocated to the Federal Government of Nigeria, in Naira.
 - **States Gross Allocation**: Gross share of Federation Account distributions allocated to State Governments (excluding 13% Derivation Fund), in Naira.
@@ -139,10 +144,14 @@ Formula: `Dependence Ratio = 2025 Annual Net FAAC Allocation / (2025 Net FAAC + 
 
 ---
 
-## 7. The Finished Report
+## 7. Building the Report in Power BI Desktop
 
-`powerbi/project_state_money.pbix` is the finished 5-page report (Overview, State Profile, Who Pays Their Way, Debt and People, Notes), with all text in pure black. Screenshots of each page are in `powerbi/screenshots/`.
+The repository does not include a `.pbix` file. It includes the star-schema CSVs, the DAX measures, the page plan and the JSON theme. Build the report in Power BI Desktop on Windows:
 
-1. Open `powerbi/project_state_money.pbix` in Power BI Desktop.
-2. The file was saved from the Power BI service, so it keeps a link to the published dataset. If Power BI Desktop asks you to sign in or cannot refresh, rebuild the model from the CSVs as described below; the page layouts, theme and measures here match the finished report.
-3. To rebuild from scratch, import the CSVs in `data/` (or `data/state_money_model_v2.xlsx`), set the relationships in section 1, add the measures from `measures.dax`, import `state_money_theme.json` (**View > Themes > Browse for themes**), and follow `page_plan.md`.
+1. Import each CSV in `data/` as a table with **Get Data > Text/CSV**.
+2. Set the relationships in section 1 in Model View.
+3. Add a blank table named `_Measures` and paste the measures from `measures.dax`.
+4. Import `state_money_theme.json` with **View > Themes > Browse for themes**.
+5. Follow `page_plan.md` for the 5 pages.
+6. On Who Pays Their Way and Debt and People, set the page filter to `dim_date[year] = 2025`. On State Profile, add a single-select `dim_date[year]` slicer and default it to 2025. Keep the raw `IGR Total` measure on the annual IGR trend visual.
+7. Save the finished file as `powerbi/project_state_money.pbix` and add page screenshots in `powerbi/screenshots/` before sharing the repo.
