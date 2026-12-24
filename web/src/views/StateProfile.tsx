@@ -275,7 +275,7 @@ export function StateProfile({
         <SectionHeading
           kicker="Monthly FAAC"
           title={`${current.state}: net allocation, August 2024 to July 2026.`}
-          lede="October 2024 is left blank because NBS Catalog 156 does not publish that allocation month."
+          lede="October 2024 is left blank because that allocation month was not published in the official NBS release."
         />
         <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
