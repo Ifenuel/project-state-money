@@ -56,7 +56,7 @@ export function KpiCard({
     <article className="border border-[#E5E7EB] bg-white p-4 sm:p-5">
       <div className="mb-3 h-1 w-10" style={{ background: accent }} />
       <p className="text-[0.78rem] font-semibold tracking-wide uppercase">{label}</p>
-      <p className="mt-2 font-serif text-[1.85rem] leading-none font-bold sm:text-[2.15rem]">
+      <p className="mt-2 font-mono text-[1.75rem] leading-none font-semibold tracking-tight tabular-nums sm:text-[2.05rem]">
         {value}
       </p>
       <p className="mt-2 text-[0.85rem] leading-snug">{note}</p>
@@ -173,7 +173,7 @@ export function Tip({
 }
 
 export function axisTick(size = 12) {
-  return { fill: COLORS.ink, fontSize: size, fontFamily: 'Source Sans 3, sans-serif' }
+  return { fill: COLORS.ink, fontSize: size, fontFamily: 'Inter, -apple-system, sans-serif' }
 }
 
 export function ZoneTick({
@@ -192,7 +192,7 @@ export function ZoneTick({
         textAnchor="middle"
         fill="#000000"
         fontSize={11}
-        fontFamily="Source Sans 3, sans-serif"
+        fontFamily="Inter, -apple-system, sans-serif"
       >
         <tspan x={0} dy={12}>
           {first}
