@@ -12,7 +12,7 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'state', label: 'State Profile' },
   { id: 'dependence', label: 'Who Pays Their Way' },
   { id: 'debt', label: 'Debt & People' },
-  { id: 'sources', label: 'Sources & Notes' },
+  { id: 'sources', label: 'Notes & Definitions' },
 ]
 
 function parseHash(): { tab: TabId; state: string } {

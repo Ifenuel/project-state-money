@@ -1,5 +1,5 @@
 import { Card, SectionHeading } from '../components/ui'
-import type { Metadata, SourceBlock } from '../types'
+import type { Metadata } from '../types'
 
 const DEFINITIONS: { term: string; meaning: string }[] = [
   {
@@ -8,7 +8,7 @@ const DEFINITIONS: { term: string; meaning: string }[] = [
   },
   {
     term: 'Gross FAAC',
-    meaning: 'The amount before those deductions.',
+    meaning: 'The amount allocated before statutory deductions.',
   },
   {
     term: 'VAT',
@@ -16,15 +16,15 @@ const DEFINITIONS: { term: string; meaning: string }[] = [
   },
   {
     term: 'Derivation',
-    meaning: 'The extra share paid to mineral-producing states, often described as the 13% derivation.',
+    meaning: 'The extra share paid to mineral-producing states (13% derivation).',
   },
   {
     term: 'IGR',
-    meaning: 'Internally generated revenue: taxes and other revenue the state raised itself.',
+    meaning: 'Internally generated revenue: taxes and other revenue raised directly by the state.',
   },
   {
     term: 'Dependence ratio',
-    meaning: '2025 net FAAC divided by 2025 net FAAC plus 2025 IGR. Rank 1 is the most reliant on FAAC.',
+    meaning: '2025 net FAAC divided by combined 2025 net FAAC and 2025 IGR. Rank 1 is the most reliant on FAAC.',
   },
   {
     term: 'Derivation share of FAAC',
@@ -32,23 +32,46 @@ const DEFINITIONS: { term: string; meaning: string }[] = [
   },
   {
     term: 'IGR year-on-year growth',
-    meaning: 'The change from 2024 IGR to 2025 IGR, as a share of the 2024 figure.',
+    meaning: 'The change from 2024 IGR to 2025 IGR as a percentage of the 2024 figure.',
   },
   {
     term: 'Domestic debt',
-    meaning: 'The DMO stock of sub-national domestic debt. The latest quarter in this project is 30 June 2026.',
+    meaning: 'Published sub-national domestic debt stock. The latest quarter loaded is 30 June 2026.',
   },
   {
     term: 'Per person',
-    meaning: 'A naira amount divided by the state’s 2023 population.',
+    meaning: 'A naira amount divided by the state’s 2023 population projection.',
   },
   {
     term: 'Debt as years of IGR',
-    meaning: 'June 2026 domestic debt divided by 2025 IGR. It is a scale comparison, not a repayment plan.',
+    meaning: 'June 2026 domestic debt divided by 2025 IGR — a scale comparison, not a repayment schedule.',
   },
   {
     term: 'Allocation month',
-    meaning: 'The month FAAC was shared. It usually relates to revenue collected in the previous month.',
+    meaning: 'The month FAAC was shared. It typically corresponds to revenue collected in the prior month.',
+  },
+]
+
+const AGENCIES = [
+  {
+    title: 'Federation Account Allocations (FAAC)',
+    agency: 'National Bureau of Statistics (NBS) / Office of the Accountant-General of the Federation',
+    scope: 'Monthly net and gross disbursements across all 36 states and the FCT.',
+  },
+  {
+    title: 'State Internally Generated Revenue (IGR)',
+    agency: 'National Bureau of Statistics (NBS)',
+    scope: 'Annual internally generated revenue by state.',
+  },
+  {
+    title: 'Sub-National Domestic Debt',
+    agency: 'Debt Management Office (DMO)',
+    scope: 'Quarterly domestic debt stock for all 36 states and the FCT.',
+  },
+  {
+    title: 'Population Baseline',
+    agency: 'National Population Commission (NPC) via NBS',
+    scope: '2023 state population projections used consistently for all per-person metrics.',
   },
 ]
 
@@ -56,14 +79,13 @@ export function Sources({ metadata }: { metadata: Metadata }) {
   return (
     <div className="space-y-6">
       <header className="max-w-3xl">
-        <p className="text-[0.78rem] font-semibold tracking-[0.16em] uppercase">Sources and notes</p>
+        <p className="text-[0.78rem] font-semibold tracking-[0.16em] uppercase">Notes &amp; definitions</p>
         <h1 className="mt-2 font-serif text-[2rem] leading-tight font-bold sm:text-[2.4rem]">
-          Where every figure comes from.
+          Methodology, coverage, and definitions.
         </h1>
         <p className="mt-3 text-[1.02rem] leading-relaxed">
-          Project State Money uses official publications from the National Bureau of
-          Statistics and the Debt Management Office. Nothing on these pages is estimated,
-          interpolated, or filled in from a neighbouring month.
+          All figures in this dashboard are compiled from official Nigerian public-finance
+          publications. Missing periods are left blank rather than estimated or interpolated.
         </p>
       </header>
 
@@ -72,67 +94,69 @@ export function Sources({ metadata }: { metadata: Metadata }) {
           {metadata.disclaimer}
         </p>
         <p className="mt-2 text-[0.98rem] leading-relaxed">
-          FAAC allocations and IGR are receipts as published. Domestic debt is a stock as
-          published. None of these figures is a spending total, a budget, or a measure of
-          what a state spent on salaries, roads, or schools.
+          FAAC allocations and IGR represent receipts as published. Domestic debt represents
+          outstanding debt stock as published. None of these figures is a state budget or a
+          record of actual public spending.
         </p>
       </Card>
 
       <Card>
-        <SectionHeading kicker="Coverage" title="What is loaded in this dashboard." />
+        <SectionHeading kicker="Coverage" title="Periods included in this dashboard." />
         <ul className="space-y-2 text-[0.98rem] leading-relaxed">
           <li>
-            FAAC: {metadata.faac.months_loaded} allocation months, from{' '}
+            <strong>FAAC:</strong> {metadata.faac.months_loaded} monthly disbursements from{' '}
             {metadata.faac.allocation_month_range[0]} to {metadata.faac.allocation_month_range[1]}.
-            Revenue months run from {metadata.faac.revenue_month_range[0]} to{' '}
-            {metadata.faac.revenue_month_range[1]}.
-          </li>
-          <li>Months loaded: {metadata.faac.allocation_months_loaded.join(', ')}.</li>
-          <li>IGR: yearly totals for {metadata.igr.year_range[0]}–{metadata.igr.year_range[1]}.</li>
-          <li>
-            Domestic debt: {metadata.debt.quarters_loaded} quarters, from{' '}
-            {metadata.debt.quarter_end_range[0]} to {metadata.debt.latest_quarter_end}.
           </li>
           <li>
-            Population: {metadata.population.year}. {metadata.population.source}. Total{' '}
-            {metadata.population.total.toLocaleString('en-NG')}.{' '}
-            <a href={metadata.population.source_url} target="_blank" rel="noreferrer">
-              Source file
-            </a>
+            <strong>State IGR:</strong> Annual totals from {metadata.igr.year_range[0]} to{' '}
+            {metadata.igr.year_range[1]}.
           </li>
-          <li>{metadata.summary_year_note}</li>
-          <li>{metadata.dependence_formula}</li>
+          <li>
+            <strong>Domestic debt:</strong> {metadata.debt.quarters_loaded} quarterly snapshots
+            through {metadata.debt.latest_quarter_end}.
+          </li>
+          <li>
+            <strong>Population:</strong> {metadata.population.year} projections across all 36
+            states and the FCT ({metadata.population.total.toLocaleString('en-NG')} total).
+          </li>
+          <li>
+            <strong>Annual comparison year:</strong> 2025 (latest complete overlapping year for
+            FAAC and IGR).
+          </li>
         </ul>
       </Card>
 
       <Card>
         <SectionHeading
-          kicker="Missing month"
-          title="October 2024 is blank on purpose."
+          kicker="Data gap"
+          title="October 2024 is intentionally left blank."
         />
-        <p className="text-[0.98rem] leading-relaxed">{metadata.faac.missing_months_note}</p>
+        <p className="text-[0.98rem] leading-relaxed">
+          The October 2024 FAAC allocation month (September 2024 revenue) was not included in
+          the official NBS release series and is kept blank rather than estimated.
+        </p>
       </Card>
 
       <Card>
         <SectionHeading
-          kicker="Published variances"
-          title="Five months where the State Details total and the 36-state sum differ."
-          lede="These notes are reproduced as published in the project file. They are not adjustments made on this site."
+          kicker="Official agencies"
+          title="Data providers."
+          lede="Every dataset is sourced from official federal agencies."
         />
-        <ol className="list-decimal space-y-3 pl-5 text-[0.95rem] leading-relaxed">
-          {metadata.variance_notes.map((note) => (
-            <li key={note}>{note}</li>
+        <dl className="space-y-4">
+          {AGENCIES.map((item) => (
+            <div key={item.title} className="border-t border-neutral-200 pt-3 first:border-t-0 first:pt-0">
+              <dt className="font-semibold">{item.title}</dt>
+              <dd className="text-[0.95rem] leading-relaxed">
+                {item.agency} — {item.scope}
+              </dd>
+            </div>
           ))}
-        </ol>
+        </dl>
       </Card>
 
-      <SourceCard title="FAAC allocations" block={metadata.sources.faac} extra="Office of the Accountant-General of the Federation, published through NBS Catalog 156." />
-      <SourceCard title="State IGR" block={metadata.sources.igr} extra="NBS Catalog 170. Yearly state IGR in this project covers 2019 to 2025." />
-      <SourceCard title="Population" block={metadata.sources.population} extra={metadata.population.source} />
-      <SourceCard title="Sub-national domestic debt" block={metadata.sources.debt} extra="Debt Management Office, states and FCT domestic debt stock." />
-
       <Card>
-        <SectionHeading kicker="Definitions" title="The measures used on these pages." />
+        <SectionHeading kicker="Definitions" title="How each metric is calculated." />
         <dl className="space-y-3">
           {DEFINITIONS.map((item) => (
             <div key={item.term}>
@@ -143,36 +167,5 @@ export function Sources({ metadata }: { metadata: Metadata }) {
         </dl>
       </Card>
     </div>
-  )
-}
-
-function SourceCard({
-  title,
-  block,
-  extra,
-}: {
-  title: string
-  block: SourceBlock
-  extra: string
-}) {
-  return (
-    <Card>
-      <SectionHeading kicker="Official source" title={title} lede={`${block.publisher}. ${extra}`} />
-      <p className="mb-3 text-[0.95rem]">
-        Catalogue:{' '}
-        <a href={block.catalog_url} target="_blank" rel="noreferrer" className="break-all">
-          {block.catalog_url}
-        </a>
-      </p>
-      <ul className="space-y-2 text-[0.9rem]">
-        {block.files.map((file) => (
-          <li key={file.source_url} className="break-all [overflow-wrap:anywhere]">
-            <a href={file.source_url} target="_blank" rel="noreferrer">
-              {file.file}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </Card>
   )
 }
