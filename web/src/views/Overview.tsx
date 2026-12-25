@@ -106,15 +106,16 @@ export function Overview({
   const southWest = data.zone_summary_2025.find((zone) => zone.zone === 'South West')
 
   return (
-    <div className="space-y-6">
-      <header className="max-w-3xl">
-        <p className="text-[0.78rem] font-semibold tracking-[0.16em] uppercase">
+    <div className="space-y-7">
+      <header className="max-w-3xl sm:pt-3">
+        <p className="flex items-center gap-2 text-[0.72rem] font-semibold tracking-[0.2em] uppercase text-[#6b675c]!">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#14532d]" />
           Nigeria · 36 states and the FCT
         </p>
-        <h1 className="mt-2 font-serif text-[2rem] leading-tight font-bold sm:text-[2.6rem]">
+        <h1 className="mt-3 font-serif text-[2.35rem] leading-[1.08] font-semibold tracking-[-0.02em] sm:text-[3.3rem]">
           Where the Federation Account goes, and what states raise themselves.
         </h1>
-        <p className="mt-4 text-[1.05rem] leading-relaxed">
+        <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-[#3d3b34]!">
           Every month, money collected into Nigeria’s Federation Account is shared out.
           This project looks at the part that reaches the 36 states and the FCT: the 2025
           net allocation, the revenue each state raised on its own, and the domestic debt
@@ -122,12 +123,12 @@ export function Overview({
           place so a citizen, a journalist, or a researcher can read a home state without
           opening a stack of spreadsheets.
         </p>
-        <p className="mt-3 text-[0.95rem] leading-relaxed">
+        <p className="mt-3 max-w-2xl text-[0.95rem] leading-relaxed text-[#6b675c]!">
           {data.metadata.summary_year_note} {data.metadata.disclaimer}
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           label="2025 Net FAAC"
           value={formatNairaCompact(totals.faac)}
