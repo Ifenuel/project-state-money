@@ -66,7 +66,7 @@ export function Deductions({
   }, [rows])
 
   const periodLabel =
-    period === 'latest' ? formatMonth(latestMonth) : period === '2025' ? '2025' : 'Aug 2024 to Aug 2026'
+    period === 'latest' ? formatMonth(latestMonth) : period === '2025' ? '2025' : 'Aug 2024 to Oct 2026'
 
   const breakdown = [
     { name: 'External debt', value: totals.external, color: COLORS.debt },

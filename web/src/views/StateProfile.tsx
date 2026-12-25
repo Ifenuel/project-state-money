@@ -74,11 +74,16 @@ export function StateProfile({
       vat: number | null
       derivation: number | null
     }[] = []
+    const gaps: Record<string, { label: string; full: string }> = {
+      '2024-11': { label: 'Oct 24', full: 'October 2024' },
+      '2026-10': { label: 'Sep 26', full: 'September 2026' },
+    }
     for (const row of rows) {
-      if (row.allocation_month === '2024-11') {
+      const gap = gaps[row.allocation_month]
+      if (gap) {
         points.push({
-          label: 'Oct 24',
-          full: 'October 2024',
+          label: gap.label,
+          full: gap.full,
           net: null,
           gross: null,
           vat: null,
@@ -274,8 +279,8 @@ export function StateProfile({
       <Card>
         <SectionHeading
           kicker="Monthly FAAC"
-          title={`${current.state}: net allocation, August 2024 to August 2026.`}
-          lede="October 2024 is left blank because that allocation month was not published in the official NBS release."
+          title={`${current.state}: net allocation, August 2024 to October 2026.`}
+          lede="October 2024 and September 2026 are left blank because those allocation months were not published."
         />
         <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -295,7 +300,7 @@ export function StateProfile({
                     if (!active || !payload?.length) return null
                     const point = payload[0]?.payload as (typeof faacSeries)[number]
                     if (point.net == null) {
-                      return <Tip title="October 2024" rows={[{ label: 'Status', value: 'Not published' }]} />
+                      return <Tip title={point.full} rows={[{ label: 'Status', value: 'Not published' }]} />
                     }
                     return (
                       <Tip
@@ -310,12 +315,17 @@ export function StateProfile({
                     )
                   }}
                 />
-                <ReferenceLine
-                  x="Oct 24"
-                  stroke="#000000"
-                  strokeDasharray="3 3"
-                  label={{ value: 'Not published', fill: '#000000', fontSize: 11, position: 'top' }}
-                />
+                {faacSeries
+                  .filter((point) => point.net == null)
+                  .map((point) => (
+                    <ReferenceLine
+                      key={point.full}
+                      x={point.label}
+                      stroke="#000000"
+                      strokeDasharray="3 3"
+                      label={{ value: 'Not published', fill: '#000000', fontSize: 11, position: 'top' }}
+                    />
+                  ))}
                 <Line
                   type="monotone"
                   dataKey="net"

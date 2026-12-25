@@ -57,7 +57,7 @@ export function Derivation({
   const total = rows.reduce((sum, row) => sum + row.derivation, 0)
   const total2025 = data.state_summary_2025.reduce((sum, row) => sum + row.faac_2025_derivation_naira, 0)
   const top = rows[0]
-  const periodLabel = period === 'all' ? 'Aug 2024 to Aug 2026' : '2025'
+  const periodLabel = period === 'all' ? 'Aug 2024 to Oct 2026' : '2025'
 
   const chartData = useMemo(
     () => rows.map((row) => ({ state: row.state, value: row.derivation })),
@@ -138,7 +138,7 @@ export function Derivation({
         <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-[#3d3b34]!">
           13% of oil and gas revenue is paid back to the states that produce it. This is on top of
           the usual share every state receives. The bars show each oil state from August 2024 to
-          August 2026. Pick a bar or a state name to open its full profile.
+          October 2026. Pick a bar or a state name to open its full profile.
         </p>
       </header>
 
@@ -181,7 +181,7 @@ export function Derivation({
             value={period}
             onChange={(id) => setPeriod(id as 'all' | '2025')}
             options={[
-              { id: 'all', label: 'Aug 2024 – Aug 2026' },
+              { id: 'all', label: 'Aug 2024 – Oct 2026' },
               { id: '2025', label: '2025' },
             ]}
           />

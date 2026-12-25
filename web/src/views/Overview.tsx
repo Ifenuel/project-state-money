@@ -32,6 +32,15 @@ export function Overview({
   onOpenState: (state: string) => void
 }) {
   const totals = nationalTotals(data)
+  const ytd2026 = useMemo(() => {
+    const rows = data.faac_monthly.national_monthly_totals.filter((row) =>
+      row.allocation_month.startsWith('2026'),
+    )
+    return {
+      months: rows.length,
+      net: rows.reduce((sum, row) => sum + row.net_allocation_naira, 0),
+    }
+  }, [data.faac_monthly.national_monthly_totals])
   const [zoneMode, setZoneMode] = useState<'total' | 'person'>('total')
   const [rankMode, setRankMode] = useState<'total' | 'person'>('total')
   const narrow = useIsNarrow()
@@ -64,12 +73,17 @@ export function Overview({
       vat: number | null
       derivation: number | null
     }[] = []
+    const gaps: Record<string, { key: string; label: string; full: string }> = {
+      '2024-11': { key: '2024-10', label: 'Oct 24', full: 'October 2024' },
+      '2026-10': { key: '2026-09', label: 'Sep 26', full: 'September 2026' },
+    }
     for (const row of rows) {
-      if (row.allocation_month === '2024-11') {
+      const gap = gaps[row.allocation_month]
+      if (gap) {
         points.push({
-          key: '2024-10',
-          label: 'Oct 24',
-          full: 'October 2024',
+          key: gap.key,
+          label: gap.label,
+          full: gap.full,
           net: null,
           gross: null,
           vat: null,
@@ -117,9 +131,9 @@ export function Overview({
         </h1>
         <p className="mt-5 max-w-2xl text-[1.08rem] leading-relaxed text-[#3d3b34]!">
           Every month, money collected into Nigeria’s Federation Account is shared out.
-          This project looks at the part that reaches the 36 states and the FCT: the 2025
-          net allocation, the revenue each state raised on its own, and the domestic debt
-          still on the books in June 2026. I put the published NBS and DMO figures in one
+          This project looks at the part that reaches the 36 states and the FCT: the latest
+          net allocations through October 2026, the 2025 full year, the revenue each state
+          raised on its own, and the domestic debt still on the books in June 2026. I put the published NBS and DMO figures in one
           place so a citizen, a journalist, or a researcher can read a home state without
           opening a stack of spreadsheets.
         </p>
@@ -128,7 +142,13 @@ export function Overview({
         </p>
       </header>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-5">
+        <KpiCard
+          label="2026 Net FAAC, Jan to Oct"
+          value={formatNairaCompact(ytd2026.net)}
+          note={`${ytd2026.months} published months: January to August and October. September 2026 was not published. Exact total ${formatNairaExact(ytd2026.net)}.`}
+          accent={COLORS.faac}
+        />
         <KpiCard
           label="2025 Net FAAC"
           value={formatNairaCompact(totals.faac)}
@@ -221,8 +241,8 @@ export function Overview({
       <Card>
         <SectionHeading
           kicker="Monthly allocations"
-          title="Net FAAC to states and the FCT, August 2024 to August 2026."
-          lede="The line breaks at October 2024. That allocation month is not published in the official NBS release, so it is left blank. It is not estimated."
+          title="Net FAAC to states and the FCT, August 2024 to October 2026."
+          lede="The line breaks at October 2024 and September 2026. Those allocation months were not published, so they are left blank. They are not estimated."
         />
         <div className="h-[320px] w-full sm:h-[380px]">
             <ResponsiveContainer width="100%" height="100%">
@@ -244,7 +264,7 @@ export function Overview({
                     if (point.net == null) {
                       return (
                         <Tip
-                          title="October 2024"
+                          title={point.full}
                           rows={[
                             {
                               label: 'Status',
@@ -267,17 +287,22 @@ export function Overview({
                     )
                   }}
                 />
-                <ReferenceLine
-                  x="Oct 24"
-                  stroke="#000000"
-                  strokeDasharray="3 3"
-                  label={{
-                    value: 'Oct 2024 not published',
-                    fill: '#000000',
-                    fontSize: 11,
-                    position: 'top',
-                  }}
-                />
+                {timeline
+                  .filter((point) => point.net == null)
+                  .map((point) => (
+                    <ReferenceLine
+                      key={point.key}
+                      x={point.label}
+                      stroke="#000000"
+                      strokeDasharray="3 3"
+                      label={{
+                        value: `${point.full} not published`,
+                        fill: '#000000',
+                        fontSize: 11,
+                        position: 'top',
+                      }}
+                    />
+                  ))}
                 <Line
                   type="monotone"
                   dataKey="net"
