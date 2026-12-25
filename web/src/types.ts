@@ -181,7 +181,15 @@ export interface StateMoneyData {
   debt_quarterly: DebtQuarter[]
 }
 
-export type TabId = 'overview' | 'state' | 'dependence' | 'debt' | 'sources'
+export type TabId =
+  | 'overview'
+  | 'state'
+  | 'dependence'
+  | 'debt'
+  | 'derivation'
+  | 'deductions'
+  | 'data'
+  | 'sources'
 
 export const ZONE_ORDER: ZoneName[] = [
   'South South',

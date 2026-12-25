@@ -1,7 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import { loadStateMoneyData } from './data'
 import type { StateMoneyData, TabId } from './types'
+import { DataRoom } from './views/DataRoom'
 import { DebtPeople } from './views/DebtPeople'
+import { Deductions } from './views/Deductions'
+import { Derivation } from './views/Derivation'
 import { Overview } from './views/Overview'
 import { Sources } from './views/Sources'
 import { StateProfile } from './views/StateProfile'
@@ -12,6 +15,9 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'state', label: 'State Profile' },
   { id: 'dependence', label: 'Who Pays Their Way' },
   { id: 'debt', label: 'Debt & People' },
+  { id: 'derivation', label: 'Derivation' },
+  { id: 'deductions', label: 'Deductions' },
+  { id: 'data', label: 'Data room' },
   { id: 'sources', label: 'Notes & Definitions' },
 ]
 
@@ -125,6 +131,9 @@ export default function App() {
         ) : null}
         {data && tab === 'dependence' ? <WhoPays data={data} onOpenState={openState} /> : null}
         {data && tab === 'debt' ? <DebtPeople data={data} onOpenState={openState} /> : null}
+        {data && tab === 'derivation' ? <Derivation data={data} onOpenState={openState} /> : null}
+        {data && tab === 'deductions' ? <Deductions data={data} onOpenState={openState} /> : null}
+        {data && tab === 'data' ? <DataRoom data={data} /> : null}
         {data && tab === 'sources' ? <Sources metadata={data.metadata} /> : null}
       </main>
 
