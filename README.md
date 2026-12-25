@@ -20,6 +20,8 @@ The latest FAAC release is **October 2026**, which shares revenue from September
 | **13% Mineral Derivation** | ₦236,049,426,705.95 (**₦236.05B**) |
 | **Federation Gross Total** | ₦4,006,103,177,611.94 (**₦4.01T**) |
 
+So far in 2026, nine published months (January to August and October) give ₦7,805,865,608,239.25 (**₦7.81T**) in net FAAC to the 36 states and the FCT. September 2026 is blank.
+
 ---
 
 ## The Problem
