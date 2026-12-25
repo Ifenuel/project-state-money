@@ -91,3 +91,4 @@ month_start_date,year,quarter,month_number,month_name,allocation_month,revenue_m
 2026-06-01,2026,Q2,6,June,2026-06,2026-05,True
 2026-07-01,2026,Q3,7,July,2026-07,2026-06,True
 2026-08-01,2026,Q3,8,August,2026-08,2026-07,True
+2026-10-01,2026,Q4,10,October,2026-10,2026-09,True
