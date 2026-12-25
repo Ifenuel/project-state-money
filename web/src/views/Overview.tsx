@@ -220,7 +220,7 @@ export function Overview({
       <Card>
         <SectionHeading
           kicker="Monthly allocations"
-          title="Net FAAC to states and the FCT, August 2024 to July 2026."
+          title="Net FAAC to states and the FCT, August 2024 to August 2026."
           lede="The line breaks at October 2024. That allocation month is not published in the official NBS release, so it is left blank. It is not estimated."
         />
         <div className="h-[320px] w-full sm:h-[380px]">
