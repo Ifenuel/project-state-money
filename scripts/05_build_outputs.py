@@ -176,7 +176,7 @@ metadata = {
         "allocation_month_range": [faac["allocation_month"].min(), faac["allocation_month"].max()],
         "revenue_month_range": [faac["revenue_month"].min(), faac["revenue_month"].max()],
         "months_loaded": int(faac["allocation_month"].nunique()),
-        "missing_months_note": "October 2024 allocation month (September 2024 revenue month) is missing from NBS Catalog 156 and is left blank; it is not estimated or filled. NBS Catalog 156 begins at the August 2024 disbursement.",
+        "missing_months_note": "October 2024 allocation month (September 2024 revenue month) is missing from NBS Catalog 156, and September 2026 FAAC was not published. Both are left blank and are not estimated or filled. The August 2026 and October 2026 months come from OAGF disbursement PDFs.",
     },
     "igr": {"years": sorted(int(y) for y in igr["year"].unique()), "year_range": [int(igr["year"].min()), int(igr["year"].max())]},
     "debt": {"quarters_loaded": int(debt["quarter_end_date"].nunique()),
