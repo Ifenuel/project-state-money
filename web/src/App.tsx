@@ -70,24 +70,24 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#F5F5F4] text-black">
-      <header className="border-b border-[#E5E7EB] bg-white">
+    <div className="min-h-screen text-[#0f0f0d]">
+      <header className="sticky top-0 z-30 border-b border-[#E6E1D6] bg-[#f6f4ee]/90 backdrop-blur-md">
         <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-4 sm:px-6">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="text-[0.72rem] font-semibold tracking-[0.18em] uppercase">
+              <p className="text-[0.68rem] font-semibold tracking-[0.2em] uppercase text-[#6b675c]!">
                 Independent public-finance data
               </p>
-              <p className="font-serif text-[1.55rem] leading-none font-bold sm:text-[1.85rem]">
+              <p className="mt-1 font-serif text-[1.6rem] leading-none font-semibold tracking-[-0.01em] sm:text-[1.9rem]">
                 Project State Money
               </p>
             </div>
-            <p className="max-w-sm text-[0.85rem] leading-snug">
+            <p className="max-w-sm text-[0.82rem] leading-snug text-[#55524a]!">
               By Emmanuel Awoyo · Official NBS & DMO data
             </p>
           </div>
           <nav aria-label="Dashboard views" className="-mx-4 px-4 sm:mx-0 sm:px-0">
-            <ul className="flex flex-wrap gap-x-1 border-b border-[#E5E7EB]">
+            <ul className="flex flex-wrap gap-x-4 border-b border-[#E6E1D6]">
               {TABS.map((item) => {
                 const active = item.id === tab
                 return (
@@ -95,8 +95,10 @@ export default function App() {
                     <button
                       type="button"
                       onClick={() => goTab(item.id)}
-                      className={`min-h-11 border-b-2 px-2 py-2 text-[0.92rem] whitespace-nowrap ${
-                        active ? 'border-black font-semibold' : 'border-transparent'
+                      className={`min-h-11 border-b-2 px-0.5 pb-2.5 text-[0.9rem] whitespace-nowrap transition ${
+                        active
+                          ? 'border-[#0f0f0d] font-semibold'
+                          : 'border-transparent text-[#55524a]! hover:text-[#0f0f0d]'
                       }`}
                       aria-current={active ? 'page' : undefined}
                     >
@@ -110,12 +112,12 @@ export default function App() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-6xl overflow-x-hidden px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-6xl overflow-x-hidden px-4 py-8 sm:px-6 sm:py-12">
         {error ? (
-          <p className="border border-[#E5E7EB] bg-white p-4">{error}</p>
+          <p className="rounded-xl border border-[#E6E1D6] bg-white p-4">{error}</p>
         ) : null}
         {!data && !error ? (
-          <p className="border border-[#E5E7EB] bg-white p-4">Loading the published figures…</p>
+          <p className="rounded-xl border border-[#E6E1D6] bg-white p-4">Loading the published figures…</p>
         ) : null}
         {data && tab === 'overview' ? <Overview data={data} onOpenState={openState} /> : null}
         {data && tab === 'state' ? (
@@ -126,7 +128,7 @@ export default function App() {
         {data && tab === 'sources' ? <Sources metadata={data.metadata} /> : null}
       </main>
 
-      <footer className="border-t border-[#E5E7EB] bg-white">
+      <footer className="border-t border-[#E6E1D6] bg-white">
         <div className="mx-auto max-w-6xl px-4 py-6 text-[0.9rem] leading-relaxed sm:px-6">
           Project State Money · By Emmanuel Awoyo · Official NBS & DMO Data · Amounts are as
           published and are not spending.
