@@ -92,7 +92,7 @@ export default function App() {
               By Emmanuel Awoyo · Official NBS & DMO data
             </p>
           </div>
-          <nav aria-label="Dashboard views" className="-mx-4 px-4 sm:mx-0 sm:px-0">
+          <nav aria-label="Dashboard views" className="hidden sm:block">
             <ul className="flex flex-wrap gap-x-4 border-b border-[#E6E1D6]">
               {TABS.map((item) => {
                 const active = item.id === tab
@@ -115,6 +115,23 @@ export default function App() {
               })}
             </ul>
           </nav>
+          <label className="flex flex-col gap-1 sm:hidden">
+            <span className="text-[0.68rem] font-semibold tracking-[0.18em] uppercase text-[#6b675c]!">
+              View
+            </span>
+            <select
+              value={tab}
+              onChange={(event) => goTab(event.target.value as TabId)}
+              className="min-h-11 w-full rounded-xl border border-[#dcd6c8] bg-white px-3.5 py-2.5 text-[0.95rem] font-semibold shadow-[0_1px_2px_rgba(20,18,10,0.04)] focus:border-[#14532d] focus:outline-none"
+              aria-label="Dashboard view"
+            >
+              {TABS.map((item) => (
+                <option key={item.id} value={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       </header>
 
