@@ -1,11 +1,12 @@
 {
-  "faac_months_loaded": 24,
+  "faac_months_loaded": 25,
   "faac_range": [
     "2024-08",
-    "2026-08"
+    "2026-10"
   ],
   "faac_missing_months": [
-    "2024-10"
+    "2024-10",
+    "2026-09"
   ],
   "igr_years": [
     2019,
@@ -73,6 +74,7 @@
     "2026-02 (Disbursement February, 2026.xlsx): State Details Total (784,286,001,831.11) - 36-state sum (768,521,450,696.42) = 15,764,551,134.69 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)",
     "2026-03 (Disbursement March, 2026.xlsx): State Details Total (670,767,923,391.43) - 36-state sum (661,402,638,379.52) = 9,365,285,011.91 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)",
     "2026-04 (Disbursement April, 2026.xlsx): State Details Total (708,403,894,401.04) - 36-state sum (708,177,214,372.84) = 226,680,028.20 (explained by SOKU escrow in Aug/Sep 2024 or FCT partial row on State Details in Mar 2025 & Feb-Apr 2026)",
-    "2026-08: added from OAGF Disbursement-August-2026.pdf (revenue July 2026). All 36 state rows in Table III and the FCT-Abuja row in Table II match the PDF printed totals. NBS Catalog 156 ends at July 2026."
+    "2026-08: added from OAGF Disbursement-August-2026.pdf (revenue July 2026). All 36 state rows in Table III and the FCT-Abuja row in Table II match the PDF printed totals. NBS Catalog 156 ends at July 2026.",
+    "2026-10: added from OAGF Disbursement-October-2026.pdf (revenue September 2026). All 36 state rows in Table III and the FCT-Abuja row in Table II match the PDF printed totals. September 2026 FAAC was not published."
   ]
 }
