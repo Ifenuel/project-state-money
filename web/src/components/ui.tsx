@@ -10,7 +10,7 @@ export function Card({
 }) {
   return (
     <section
-      className={`min-w-0 border border-[#E5E7EB] bg-white p-4 sm:p-6 ${className}`}
+      className={`min-w-0 rounded-2xl border border-[#E6E1D6] bg-white p-5 shadow-[0_1px_2px_rgba(20,18,10,0.04)] sm:p-7 ${className}`}
     >
       {children}
     </section>
@@ -27,16 +27,17 @@ export function SectionHeading({
   lede?: string
 }) {
   return (
-    <header className="mb-4 max-w-3xl">
+    <header className="mb-5 max-w-3xl">
       {kicker ? (
-        <p className="mb-1 text-[11px] font-semibold tracking-[0.16em] uppercase">
+        <p className="mb-2 flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.18em] uppercase text-[#6b675c]!">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#14532d]" />
           {kicker}
         </p>
       ) : null}
-      <h2 className="font-serif text-[1.35rem] leading-snug font-bold sm:text-[1.6rem]">
+      <h2 className="font-serif text-[1.55rem] leading-[1.2] font-semibold tracking-[-0.01em] sm:text-[1.9rem]">
         {title}
       </h2>
-      {lede ? <p className="mt-2 text-[0.98rem] leading-relaxed">{lede}</p> : null}
+      {lede ? <p className="mt-3 text-[1rem] leading-relaxed text-[#4a473e]!">{lede}</p> : null}
     </header>
   )
 }
@@ -53,13 +54,13 @@ export function KpiCard({
   accent: string
 }) {
   return (
-    <article className="border border-[#E5E7EB] bg-white p-4 sm:p-5">
-      <div className="mb-3 h-1 w-10" style={{ background: accent }} />
-      <p className="text-[0.78rem] font-semibold tracking-wide uppercase">{label}</p>
-      <p className="mt-2 font-mono text-[1.75rem] leading-none font-semibold tracking-tight tabular-nums sm:text-[2.05rem]">
+    <article className="group relative overflow-hidden rounded-2xl border border-[#E6E1D6] bg-white p-5 shadow-[0_1px_2px_rgba(20,18,10,0.04)] transition-shadow duration-200 hover:shadow-[0_14px_34px_-16px_rgba(20,18,10,0.22)] sm:p-6">
+      <div className="mb-4 h-1.5 w-8 rounded-full" style={{ background: accent }} />
+      <p className="text-[0.72rem] font-semibold tracking-[0.14em] uppercase text-[#6b675c]!">{label}</p>
+      <p className="mt-2 font-mono text-[2rem] leading-none font-semibold tracking-[-0.03em] tabular-nums sm:text-[2.35rem]">
         {value}
       </p>
-      <p className="mt-2 text-[0.85rem] leading-snug">{note}</p>
+      <p className="mt-3 text-[0.82rem] leading-snug text-[#55524a]!">{note}</p>
     </article>
   )
 }
@@ -78,7 +79,7 @@ export function Toggle({
   return (
     <div className="flex flex-wrap items-center gap-2">
       <span className="text-[0.8rem] font-semibold">{label}</span>
-      <div className="inline-flex border border-[#E5E7EB] bg-white">
+      <div className="inline-flex rounded-full border border-[#E6E1D6] bg-[#efece3] p-1">
         {options.map((option) => {
           const active = option.id === value
           return (
@@ -86,8 +87,8 @@ export function Toggle({
               key={option.id}
               type="button"
               onClick={() => onChange(option.id)}
-              className={`px-3 py-1.5 text-[0.85rem] ${
-                active ? 'bg-[#F5F5F4] font-semibold underline underline-offset-4' : ''
+              className={`min-h-9 rounded-full px-3.5 py-1.5 text-[0.85rem] whitespace-nowrap transition ${
+                active ? 'bg-white font-semibold shadow-[0_1px_3px_rgba(20,18,10,0.14)]' : 'text-[#55524a]! hover:text-[#0f0f0d]'
               }`}
               aria-pressed={active}
             >
@@ -115,7 +116,7 @@ export function ZoneSelect({
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="min-w-[12rem] border border-[#E5E7EB] bg-white px-3 py-2 text-[0.95rem] font-normal"
+        className="min-w-[12rem] rounded-xl border border-[#dcd6c8] bg-white px-3.5 py-2.5 text-[0.95rem] font-normal shadow-[0_1px_2px_rgba(20,18,10,0.04)] focus:border-[#14532d] focus:outline-none"
       >
         {includeAll ? <option value="All">All zones</option> : null}
         {ZONE_ORDER.map((zone) => (
@@ -153,7 +154,7 @@ export function Tip({
   rows: { label: string; value: string; color?: string }[]
 }) {
   return (
-    <div className="max-w-[18rem] border border-[#E5E7EB] bg-white px-3 py-2 shadow-sm">
+    <div className="max-w-[18rem] rounded-xl border border-[#E6E1D6] bg-white px-3.5 py-2.5 shadow-[0_14px_34px_-16px_rgba(20,18,10,0.3)]">
       <p className="mb-1 text-[0.82rem] font-semibold">{title}</p>
       <ul className="space-y-0.5">
         {rows.map((row) => (
