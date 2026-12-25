@@ -122,7 +122,7 @@ Across all 37 jurisdictions, federal allocations accounted for **61.35%** of com
 
 The cleaned dataset follows a standard **star schema** designed for direct import into Power BI or SQL:
 - **Dimensions:** `dim_state` (37 rows with official geopolitical zones), `dim_date` (revenue month and allocation month tracked separately), `dim_population` (2023 projections).
-- **Facts:** `fact_faac_monthly` (23 months, Aug 2024 – Jul 2026; October 2024 left blank because it was not published), `fact_igr_yearly` (2019–2025), `fact_debt_quarterly` (31 quarters through June 30, 2026).
+- **Facts:** `fact_faac_monthly` (24 months, Aug 2024 – Aug 2026; October 2024 left blank because it was not published; the August 2026 month comes from the OAGF Disbursement-August-2026.pdf release because the NBS catalogue stops at July 2026), `fact_igr_yearly` (2019–2025), `fact_debt_quarterly` (31 quarters through June 30, 2026).
 
 ```text
 ├── scripts/        # Reproducible Python ETL & validation pipeline (01_download.py -> 05_build_outputs.py)
