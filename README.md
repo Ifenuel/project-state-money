@@ -8,6 +8,20 @@ An end-to-end public-finance data engineering, Power BI, and interactive web ana
 
 ---
 
+## Latest Release (October 2026)
+
+The latest FAAC release is **October 2026**, which shares revenue from September 2026. I added it from the OAGF `Disbursement-October-2026.pdf` release. September 2026 FAAC was not published and is left blank.
+
+| Metric | October 2026 |
+|---|---:|
+| **Net FAAC to 36 States + FCT** | ₦998,385,369,047.29 (**₦998.39B**) |
+| **Net FAAC to 36 States** | ₦969,300,027,064.59 (**₦969.30B**) |
+| **Gross FAAC to 36 States + FCT** | ₦1,097,205,372,200.04 (**₦1.10T**) |
+| **13% Mineral Derivation** | ₦236,049,426,705.95 (**₦236.05B**) |
+| **Federation Gross Total** | ₦4,006,103,177,611.94 (**₦4.01T**) |
+
+---
+
 ## The Problem
 
 Every month, Nigeria's Federation Account Allocation Committee (FAAC) distributes trillions of Naira to the 36 states and the FCT. Alongside this, states publish annual Internally Generated Revenue (IGR) and quarterly domestic debt figures.
@@ -31,8 +45,8 @@ The project answers three core questions across all 36 states, the FCT, and Nige
 | Layer | Tools & Technologies | Role |
 |---|---|---|
 | **Data Engineering** | Python 3, `pandas`, `openpyxl`, `pdfplumber`, `requests` | Automated extraction from Excel workbooks and PDF tables, state-name standardisation, star-schema generation, and cross-total reconciliation |
-| **BI & Semantic Modelling** | Power BI, DAX, Custom JSON Theme | 5-page report design and DAX measures over a star schema (`dim_state`, `dim_date`, `dim_population`, and 3 fact tables). Build steps are in `powerbi/POWERBI_GUIDE.md` |
-| **Web Dashboard** | React, TypeScript, Vite, Tailwind CSS, Recharts | Responsive 5-tab public web app optimised for desktop and mobile |
+| **BI & Semantic Modelling** | Power BI, DAX, Custom JSON Theme | 8-page published report and DAX measures over a star schema (`dim_state`, `dim_date`, `dim_population`, and 3 fact tables). The published report backs the live web dashboard. Build steps are in `powerbi/POWERBI_GUIDE.md` |
+| **Web Dashboard** | React, TypeScript, Vite, Tailwind CSS, Recharts | Responsive 8-tab public web app optimised for desktop and mobile |
 | **Hosting & CI** | GitHub, Vercel | Automated production builds and deployments from `main` |
 
 ---
@@ -122,7 +136,7 @@ Across all 37 jurisdictions, federal allocations accounted for **61.35%** of com
 
 The cleaned dataset follows a standard **star schema** designed for direct import into Power BI or SQL:
 - **Dimensions:** `dim_state` (37 rows with official geopolitical zones), `dim_date` (revenue month and allocation month tracked separately), `dim_population` (2023 projections).
-- **Facts:** `fact_faac_monthly` (24 months, Aug 2024 – Aug 2026; October 2024 left blank because it was not published; the August 2026 month comes from the OAGF Disbursement-August-2026.pdf release because the NBS catalogue stops at July 2026), `fact_igr_yearly` (2019–2025), `fact_debt_quarterly` (31 quarters through June 30, 2026).
+- **Facts:** `fact_faac_monthly` (25 months, Aug 2024 – Oct 2026; October 2024 and September 2026 left blank because they were not published; the August 2026 and October 2026 months come from the OAGF `Disbursement-August-2026.pdf` and `Disbursement-October-2026.pdf` releases because the NBS catalogue stops at July 2026), `fact_igr_yearly` (2019–2025), `fact_debt_quarterly` (31 quarters through June 30, 2026).
 
 ```text
 ├── scripts/        # Reproducible Python ETL & validation pipeline (01_download.py -> 05_build_outputs.py)
@@ -137,7 +151,7 @@ The Power BI folder holds the DAX measures, page plan and theme. It does not inc
 ## Data Integrity Rules
 
 - **Official agencies only:** National Bureau of Statistics (NBS), Office of the Accountant-General of the Federation, Debt Management Office (DMO), and National Population Commission (NPC).
-- **Zero fabricated or interpolated numbers:** October 2024 FAAC is absent from official releases and is left blank across all charts and tables.
+- **Zero fabricated or interpolated numbers:** October 2024 and September 2026 FAAC are absent from official releases and are left blank across all charts and tables.
 - **Automated reconciliation:** `scripts/04_validate.py` verifies 37 rows per FAAC month, reconciles 36-state sums against published Excel/PDF headline totals, and logs every published discrepancy.
 
 ## Running Locally
